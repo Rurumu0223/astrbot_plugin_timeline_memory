@@ -1,6 +1,19 @@
+
+import asyncio
+import time
+from typing import Any, cast
+
+# --- 类型定义和依赖库 ---
+from pymilvus import CollectionSchema
+
+# --- AstrBot 核心导入 ---
 from astrbot.api.event import filter, AstrMessageEvent, MessageEventResult
 from astrbot.api.star import Context, Star, register
-from astrbot.api import logger
+from astrbot.api import AstrBotConfig, logger
+from astrbot.api.provider import LLMResponse, ProviderRequest
+from astrbot.core.provider.provider import EmbeddingProvider
+
+
 
 @register("helloworld", "YourName", "一个简单的 Hello World 插件", "1.0.0")
 class MyPlugin(Star):
